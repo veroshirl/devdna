@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { computeDNA } from "./utils/dnaAlgorithm";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 
-const CLIENT_ID = "Ov23liFcpqLQqcDIIXO9";
+const CLIENT_ID = process.env.REACT_APP_CLIENT_ID;
 
 const COLORS = ["#58a6ff", "#3fb950", "#f78166", "#e3b341", "#bc8cff", "#ff7b72"];
 
@@ -19,7 +19,7 @@ export default function App() {
 
     if (code) {
       setLoading(true);
-      fetch("http://localhost:4000/auth/github?code=" + code)
+      fetch("/api/github?code=" + code)
         .then((r) => r.json())
         .then(async (data) => {
           if (data.access_token) {
